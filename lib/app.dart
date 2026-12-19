@@ -3,6 +3,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'core/routes/app_routes.dart';
 import 'core/theme/app_theme.dart';
+import 'features/evenement/data/sqlite_evenement_repository.dart';
+import 'features/evenement/providers/evenement_provider.dart';
 import 'features/user/data/sqlite_user_repository.dart';
 import 'features/user/data/user_repository.dart';
 import 'features/user/providers/admin_users_provider.dart';
@@ -56,6 +58,9 @@ class CampSenseApp extends StatelessWidget {
             userRepository: repo,
             identityVerifier: identityVerifier,
           ),
+        ),
+        ChangeNotifierProvider<EvenementProvider>(
+          create: (_) => EvenementProvider(SqliteEvenementRepository()),
         ),
       ],
       child: Consumer<ThemeProvider>(

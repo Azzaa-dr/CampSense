@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../features/user/user_routes.dart';
+import '../../features/evenement/evenement_routes.dart';
 
 // ============================================================================
 // CONTRAT DE ROUTAGE CENTRALISÉ ET EXTENSION INTER-MODULES
@@ -26,8 +27,7 @@ class AppRouter {
   /// Registre de toutes les maps de routes fournies par les modules.
   static final List<Map<String, WidgetBuilder>> moduleRoutes = [
     UserRoutes.routes,
-    // Exemples d'intégration future :
-    // EventRoutes.routes,
+    EvenementRoutes.routes,
     // MarketplaceRoutes.routes,
     // TransportRoutes.routes,
     // TutorialRoutes.routes,

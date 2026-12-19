@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/constants/strings.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/theme_x.dart';
+import '../features/evenement/screens/evenement_list_screen.dart';
 import '../features/user/providers/auth_provider.dart';
 import '../features/user/screens/profile_screen.dart';
 import 'module_placeholder_screen.dart';
@@ -47,17 +48,11 @@ class _AppShellState extends State<AppShell> {
   /// Onglet par défaut : Sorties (index 0).
   late final List<ShellTab> _shellTabs = [
     // 1. Sorties (Event Module - Capteur associé: Baromètre)
-    // >>> POUR INTÉGRER LE MODULE SORTIES : remplacer par `builder: (ctx) => const EventHomeScreen()`
     ShellTab(
       label: CommonStrings.moduleEvents,
       icon: Icons.explore_outlined,
       selectedIcon: Icons.explore_rounded,
-      builder: (context) => const ModulePlaceholderScreen(
-        moduleName: CommonStrings.moduleEvents,
-        moduleIcon: Icons.explore_rounded,
-        associatedSensor: CommonStrings.sensorBarometer,
-        sensorIcon: Icons.speed_rounded,
-      ),
+      builder: (context) => const EvenementListScreen(),
     ),
 
     // 2. Matériel (Marketplace Module - Capteur associé: NFC)

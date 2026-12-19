@@ -3,6 +3,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 import '../../features/user/data/user_schema.dart';
 import '../../features/tutorial/data/tutorial_schema.dart';
+import '../../features/evenement/data/evenement_schema.dart';
 import '../utils/date_format_fr.dart';
 import '../utils/password_hasher.dart';
 import 'module_schema.dart';
@@ -39,13 +40,13 @@ class AppDatabase {
 
   /// Version courante de la base de données.
   /// MODIFIABLE UNIQUEMENT PAR LE RESPONSABLE D'INTÉGRATION.
-  static const int _dbVersion = 1;
+  static const int _dbVersion = 2;
 
   /// Registre de tous les schémas de modules branchés sur l'application.
   static final List<ModuleSchema> registeredSchemas = [
     UserSchema(),
     // Exemples d'intégration future pour les autres modules :
-    // EventSchema(),
+    EvenementSchema(),
     // MarketplaceSchema(),
     // TransportSchema(),
     TutorialSchema(), // TODO(integration): confirm with the integration owner, who also bumps _dbVersion.
