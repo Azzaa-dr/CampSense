@@ -3,6 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:campsense/core/constants/common_strings.dart';
 import 'package:campsense/core/theme/app_theme.dart';
+import 'package:campsense/features/evenement/data/evenement_repository.dart';
+import 'package:campsense/features/evenement/models/evenement.dart';
+import 'package:campsense/features/evenement/providers/evenement_provider.dart';
 import 'package:campsense/features/user/models/user.dart';
 import 'package:campsense/features/user/providers/auth_provider.dart';
 import 'package:campsense/features/user/providers/theme_provider.dart';
@@ -14,6 +17,28 @@ import 'package:campsense/features/tutorial/providers/tutorial_provider.dart';
 import 'tutorial/in_memory_tutorial_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+class FakeEvenementRepository implements EvenementRepository {
+  @override
+  Future<List<Evenement>> getEvenements({
+    String? query,
+    int? userId,
+    bool? upcoming,
+  }) async =>
+      [];
+
+  @override
+  Future<Evenement?> getEvenementById(int id) async => null;
+
+  @override
+  Future<Evenement> createEvenement(Evenement evenement) async => evenement;
+
+  @override
+  Future<int> updateEvenement(Evenement evenement) async => 0;
+
+  @override
+  Future<int> deleteEvenement(int id) async => 0;
+}
+
 void main() {
   group('AppShell Navigation & AppBar Tests', () {
     late InMemoryUserRepository repo;
@@ -23,6 +48,7 @@ void main() {
     late ThemeProvider themeProvider;
     late User testUser;
     late TutorialProvider tutorialProvider;
+    late EvenementProvider evenementProvider;
 
     setUp(() async {
       SharedPreferences.setMockInitialValues({});
@@ -31,7 +57,9 @@ void main() {
       authProvider = AuthProvider(authService: authService);
       userProvider = UserProvider(userRepository: repo);
       themeProvider = ThemeProvider();
-      tutorialProvider = TutorialProvider(InMemoryTutorialRepository());      testUser = await repo.createUser(const User(
+      tutorialProvider = TutorialProvider(InMemoryTutorialRepository());
+      evenementProvider = EvenementProvider(FakeEvenementRepository());
+      testUser = await repo.createUser(const User(
         id: 1,
         fullName: 'Azza Drissi',
         email: 'azza.drissi@example.com',
@@ -52,6 +80,9 @@ void main() {
           ChangeNotifierProvider<UserProvider>.value(value: userProvider),
           ChangeNotifierProvider<ThemeProvider>.value(value: themeProvider),
           ChangeNotifierProvider<TutorialProvider>.value(value: tutorialProvider),
+          ChangeNotifierProvider<EvenementProvider>.value(
+            value: evenementProvider,
+          ),
         ],
         child: MaterialApp(
           theme: AppTheme.lightTheme,
@@ -87,8 +118,12 @@ void main() {
       // CampSense brand title
       expect(find.text(CommonStrings.appName), findsOneWidget);
 
-      // Search button
-      expect(find.byIcon(Icons.search_rounded), findsOneWidget);
+      // Search button in the shared AppBar
+      final appBarSearch = find.descendant(
+        of: find.byType(AppBar),
+        matching: find.byIcon(Icons.search_rounded),
+      );
+      expect(appBarSearch, findsOneWidget);
 
       // Avatar with initials "AD" for Azza Drissi
       expect(find.text('AD'), findsOneWidget);
@@ -99,7 +134,11 @@ void main() {
       await tester.pumpWidget(createTestApp());
       await tester.pumpAndSettle();
 
-      final searchButton = find.byIcon(Icons.search_rounded);
+      final searchButton = find.descendant(
+        of: find.byType(AppBar),
+        matching: find.byIcon(Icons.search_rounded),
+      );
+      expect(searchButton, findsOneWidget);
       await tester.tap(searchButton);
       await tester.pump(); // Start animation
       await tester.pump(const Duration(milliseconds: 300)); // Render snackbar
