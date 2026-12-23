@@ -36,7 +36,7 @@ class SqliteEvenementRepository implements EvenementRepository {
     }
 
     if (upcoming == true) {
-      whereClauses.add("date_debut > datetime('now')");
+      whereClauses.add("julianday(date_debut) > julianday('now')");
     }
 
     final results = await db.query(

@@ -114,7 +114,7 @@ class Evenement {
   /// Indique si l'événement est en cours.
   bool get isOngoing {
     final now = DateTime.now();
-    return now.isAfter(dateDebut) && now.isBefore(dateFin);
+    return !now.isBefore(dateDebut) && !now.isAfter(dateFin);
   }
 
   /// Nombre de places restantes, ou null si illimité.

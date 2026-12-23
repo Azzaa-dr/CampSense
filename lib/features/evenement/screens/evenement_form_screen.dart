@@ -209,9 +209,8 @@ class _EvenementFormScreenState extends State<EvenementFormScreen> {
       success = created != null;
     }
 
-    setState(() => _isSaving = false);
-
     if (!mounted) return;
+    setState(() => _isSaving = false);
 
     if (success) {
       ScaffoldMessenger.of(context).showSnackBar(

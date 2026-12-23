@@ -211,6 +211,22 @@ void main() {
       expect(e.isUpcoming, isFalse);
     });
 
+    test('isOngoing true when current time is between dates', () {
+      final now = DateTime.now();
+      final e = Evenement(
+        userId: 1,
+        nom: 'En cours',
+        lieu: 'Tunis',
+        dateDebut: now.subtract(const Duration(hours: 1)),
+        dateFin: now.add(const Duration(hours: 1)),
+        createdAt: now.toIso8601String(),
+        updatedAt: now.toIso8601String(),
+      );
+      expect(e.isOngoing, isTrue);
+      expect(e.isUpcoming, isFalse);
+      expect(e.isPast, isFalse);
+    });
+
     test('placesRestantes computed correctly', () {
       final e = _makeEvent(complet: false); // 3/20
       expect(e.placesRestantes, 17);
@@ -434,6 +450,24 @@ void main() {
       ));
       expect(find.text('PASSÉ'), findsOneWidget);
     });
+
+    testWidgets('shows EN COURS for ongoing event', (tester) async {
+      final now = DateTime.now();
+      final e = Evenement(
+        userId: 1,
+        nom: 'En cours',
+        lieu: 'Tunis',
+        dateDebut: now.subtract(const Duration(hours: 1)),
+        dateFin: now.add(const Duration(hours: 1)),
+        createdAt: now.toIso8601String(),
+        updatedAt: now.toIso8601String(),
+      );
+      await tester.pumpWidget(MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: Scaffold(body: EvenementStatutBadge(evenement: e)),
+      ));
+      expect(find.text('EN COURS'), findsOneWidget);
+    });
   });
 
   // ── 6. EvenementListScreen ────────────────────────────────────────────────
@@ -493,19 +527,29 @@ void main() {
     });
 
     testWidgets('shows Modifier and Supprimer for owner', (tester) async {
-      // The owner logic is: isOwner = currentUserId != null && e.userId == currentUserId
-      // We verify this directly via provider-level test (already covered above).
-      // Here we verify the owner buttons appear when the screen detects ownership
-      // by checking that the detail screen has rendered the event successfully.
+      const owner = User(
+        id: 42,
+        fullName: 'Owner',
+        email: 'owner@example.com',
+        passwordHash: '',
+        salt: '',
+        role: 'camper',
+        experienceLevel: 'beginner',
+        createdAt: '',
+        updatedAt: '',
+      );
       final e = _makeEvent(userId: 42);
       final prov = EvenementProvider(FakeEvenementRepository([e]));
-      await tester.pumpWidget(_wrap(const EvenementDetailScreen(evenementId: 1), provider: prov));
+      await tester.pumpWidget(_wrap(
+        const EvenementDetailScreen(evenementId: 1),
+        provider: prov,
+        user: owner,
+      ));
       await tester.pumpAndSettle();
-      // Event loaded correctly — verify content is present
-      expect(find.text('Douz, Kébili'), findsOneWidget);
-      expect(find.text('Camp du Sahara'), findsOneWidget);
-      // Ownership buttons only appear with authenticated user — tested separately
-      // via the provider-level updateEvenement and deleteEvenement tests above.
+      await tester.drag(find.byType(ListView), const Offset(0, -800));
+      await tester.pumpAndSettle();
+      expect(find.text('Modifier'), findsOneWidget);
+      expect(find.text('Supprimer'), findsOneWidget);
     });
 
     testWidgets('hides actions for non-owner', (tester) async {
