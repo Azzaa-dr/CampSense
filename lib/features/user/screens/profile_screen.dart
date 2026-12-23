@@ -30,22 +30,26 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  late final UserProvider _userProvider;
+
   @override
   void initState() {
     super.initState();
+    _userProvider = context.read<UserProvider>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final auth = context.read<AuthProvider>();
       if (auth.currentUser?.id != null) {
-        context.read<UserProvider>().loadStays(auth.currentUser!.id!);
+        _userProvider.loadStays(auth.currentUser!.id!);
       }
     });
   }
 
   @override
-  void deactivate() {
-    // Automatically re-mask emergency contact phone when leaving this screen
-    context.read<UserProvider>().hideEmergencyPhone();
-    super.deactivate();
+  void dispose() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _userProvider.hideEmergencyPhone();
+    });
+    super.dispose();
   }
 
   Future<void> _handleLogout() async {

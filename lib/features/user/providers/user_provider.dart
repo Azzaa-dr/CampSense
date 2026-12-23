@@ -96,6 +96,7 @@ class UserProvider with ChangeNotifier {
 
   /// Hides emergency phone number (default safe state, or on screen exit).
   void hideEmergencyPhone() {
+    if (!_isEmergencyPhoneRevealed) return;
     _isEmergencyPhoneRevealed = false;
     notifyListeners();
   }
