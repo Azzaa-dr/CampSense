@@ -485,7 +485,7 @@ void main() {
     testWidgets('shows lieu, camping, and description', (tester) async {
       final e = _makeEvent();
       final prov = EvenementProvider(FakeEvenementRepository([e]));
-      await tester.pumpWidget(_wrap(EvenementDetailScreen(evenementId: 1), provider: prov));
+      await tester.pumpWidget(_wrap(const EvenementDetailScreen(evenementId: 1), provider: prov));
       await tester.pumpAndSettle();
       expect(find.text('Douz, Kébili'), findsOneWidget);
       expect(find.text('Camp du Sahara'), findsOneWidget);
@@ -499,7 +499,7 @@ void main() {
       // by checking that the detail screen has rendered the event successfully.
       final e = _makeEvent(userId: 42);
       final prov = EvenementProvider(FakeEvenementRepository([e]));
-      await tester.pumpWidget(_wrap(EvenementDetailScreen(evenementId: 1), provider: prov));
+      await tester.pumpWidget(_wrap(const EvenementDetailScreen(evenementId: 1), provider: prov));
       await tester.pumpAndSettle();
       // Event loaded correctly — verify content is present
       expect(find.text('Douz, Kébili'), findsOneWidget);
@@ -509,14 +509,14 @@ void main() {
     });
 
     testWidgets('hides actions for non-owner', (tester) async {
-      final other = User(
+      final other = const User(
         id: 99, fullName: 'Other', email: 'o@o.com',
         passwordHash: '', salt: '', role: 'camper',
         experienceLevel: 'beginner', createdAt: '', updatedAt: '',
       );
       final e = _makeEvent(userId: 42);
       final prov = EvenementProvider(FakeEvenementRepository([e]));
-      await tester.pumpWidget(_wrap(EvenementDetailScreen(evenementId: 1), provider: prov, user: other));
+      await tester.pumpWidget(_wrap(const EvenementDetailScreen(evenementId: 1), provider: prov, user: other));
       await tester.pumpAndSettle();
       expect(find.text('Modifier'), findsNothing);
       expect(find.text('Supprimer'), findsNothing);
@@ -525,7 +525,7 @@ void main() {
     testWidgets('shows À VENIR badge on upcoming event', (tester) async {
       final e = _makeEvent(upcoming: true);
       final prov = EvenementProvider(FakeEvenementRepository([e]));
-      await tester.pumpWidget(_wrap(EvenementDetailScreen(evenementId: 1), provider: prov));
+      await tester.pumpWidget(_wrap(const EvenementDetailScreen(evenementId: 1), provider: prov));
       await tester.pumpAndSettle();
       expect(find.text('À VENIR'), findsOneWidget);
     });
@@ -533,14 +533,14 @@ void main() {
     testWidgets('shows COMPLET badge when full', (tester) async {
       final e = _makeEvent(complet: true);
       final prov = EvenementProvider(FakeEvenementRepository([e]));
-      await tester.pumpWidget(_wrap(EvenementDetailScreen(evenementId: 1), provider: prov));
+      await tester.pumpWidget(_wrap(const EvenementDetailScreen(evenementId: 1), provider: prov));
       await tester.pumpAndSettle();
       expect(find.text('COMPLET'), findsOneWidget);
     });
 
     testWidgets('shows not found for missing id', (tester) async {
       final prov = EvenementProvider(FakeEvenementRepository([]));
-      await tester.pumpWidget(_wrap(EvenementDetailScreen(evenementId: 999), provider: prov));
+      await tester.pumpWidget(_wrap(const EvenementDetailScreen(evenementId: 999), provider: prov));
       await tester.pumpAndSettle();
       expect(find.text('Événement introuvable'), findsAtLeast(1));
     });
