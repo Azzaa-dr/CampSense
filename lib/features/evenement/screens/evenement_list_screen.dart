@@ -11,6 +11,8 @@ import '../evenement_strings.dart';
 import '../models/evenement.dart';
 import '../providers/evenement_provider.dart';
 import '../widgets/evenement_card.dart';
+import 'evenement_detail_screen.dart';
+import 'evenement_form_screen.dart';
 
 /// Écran d'accueil du module Événement.
 ///
@@ -42,9 +44,10 @@ class _EvenementListScreenState extends State<EvenementListScreen> {
   }
 
   Future<void> _openCreate() async {
-    final created = await Navigator.of(context).pushNamed(
-      EvenementRoutes.form,
-      arguments: null,
+    final created = await Navigator.of(context, rootNavigator: true).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => const EvenementFormScreen(),
+      ),
     );
     if (created == true && mounted) {
       context
@@ -54,9 +57,11 @@ class _EvenementListScreenState extends State<EvenementListScreen> {
   }
 
   Future<void> _openDetail(Evenement evenement) async {
-    final changed = await Navigator.of(context).pushNamed(
-      EvenementRoutes.detail,
-      arguments: evenement.id,
+    if (evenement.id == null) return;
+    final changed = await Navigator.of(context, rootNavigator: true).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => EvenementDetailScreen(evenementId: evenement.id!),
+      ),
     );
     if (changed == true && mounted) {
       context

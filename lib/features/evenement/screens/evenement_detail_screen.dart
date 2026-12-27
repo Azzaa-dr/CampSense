@@ -13,11 +13,10 @@ import '../evenement_strings.dart';
 import '../models/evenement.dart';
 import '../providers/evenement_provider.dart';
 import '../widgets/evenement_statut_badge.dart';
+import '../widgets/event_map_card.dart';
+import '../widgets/weather_card.dart';
 
-/// Écran de détail d'un événement.
-///
-/// Affiche : nom, lieu, camping associé, dates, description,
-/// informations de participation et actions (modifier/supprimer) si propriétaire.
+/// Écran de détail d'un événement avec météo et carte.
 class EvenementDetailScreen extends StatefulWidget {
   final int evenementId;
 
@@ -188,6 +187,14 @@ class _EvenementDetailScreenState extends State<EvenementDetailScreen> {
             ],
           ),
         ),
+        const SizedBox(height: 14),
+
+        // ---- Météo du jour de l'événement ----
+        WeatherCard(evenement: e),
+        const SizedBox(height: 14),
+
+        // ---- Carte Localisation GPS ----
+        EventMapCard(evenement: e),
         const SizedBox(height: 14),
 
         // ---- Description ----
